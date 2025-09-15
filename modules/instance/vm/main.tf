@@ -99,7 +99,7 @@ resource "outscale_volume" "volume" {
   }
 }
 
-resource "outscale_volumes_link" "volumes_link" {
+resource "outscale_volume_link" "volumes_link" {
   for_each = { for k, v in local.volume_list : k => v if v.name != "root" && v.state != "detached" }
 
   device_name = each.value.device_name
